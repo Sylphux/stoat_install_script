@@ -12,7 +12,8 @@ read -p "Search for latest release ? (Y/n): " ask
 echo ""
 if [ "$ask" != "n" ]; then
     echo "Please wait while script finds the latest release version..."
-    FOUND_VERSION=$(searchitem=$(curl -v https://github.com/stoatchat/for-desktop 2>&1 | grep -E '\<span\sclass\=\"css-truncate\scss\-truncate-target\stext-bold\smr-2"\sstyle=\"max-width\:\snone\;\">v([0-9]\.[0-9]+\.[0-9]+)<\/span\>'); grep -Po '([0-9]\.[0-9]+\.[0-9]+)' <<< $searchitem)
+    FOUND_VERSION=$(curl -s https://api.github.com/repos/stoatchat/for-desktop/releases/latest | grep -Po '"tag_name":\s*"v?\K[0-9]+\.[0-9]+\.[0-9]+')
+    echo "$FOUND_VERSION found"
     if ! [[ "$FOUND_VERSION" =~ [0-9]\.[0-9]+\.[0-9]+ ]]; then
         echo "Error retrieving latest version. Defaulting to $VERSION"
     else
