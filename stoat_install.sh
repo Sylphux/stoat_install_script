@@ -37,7 +37,7 @@ if [ "$ask" = "n" ]; then
     echo "Exiting."
     exit
 fi
-wget -O $FILE $RELEASE_URL && echo "Downloaded $FILE" && output="success" || output="failed"
+wget -O $FILE $RELEASE_URL && output="success" || output="failed"
 if [ "$output" != "success" ]; then
     echo "Download failed. Check for release version or create an issue in the repo."
     rm -rf $FILE
@@ -45,7 +45,11 @@ if [ "$output" != "success" ]; then
     exit
 fi
 echo "Downloaded $FILE successfully."
+echo "Unzipping $FILE."
 unzip -o $FILE -d $INSTALL_PATH
+echo "Adjusting chrome-sandbox permissions. Sudo may be required."
+sudo chown root "$INSTALL_PATH/Stoat_linux_x64/chrome-sandbox"
+sudo chmod 4755 "$INSTALL_PATH/Stoat_linux_x64/chrome-sandbox"
 echo "Version $VERSION installed."
 echo "Downloading icon..."
 wget -O $ICON_PATH $ICON_URL
